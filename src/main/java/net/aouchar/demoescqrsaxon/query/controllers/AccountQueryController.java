@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
-import java.awt.*;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -42,7 +41,7 @@ public class AccountQueryController {
                 ResponseTypes.instanceOf(AccountStatementResponseDTO.class));
     }
 
-    @GetMapping(value="/watch/{accountId", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @GetMapping(value="/watch/{accountId}", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<AccountOperation> watch(@PathVariable String accountId){
         SubscriptionQueryResult<AccountOperation, AccountOperation> result =
                 queryGateway.subscriptionQuery(new WatchEventQuery(accountId),

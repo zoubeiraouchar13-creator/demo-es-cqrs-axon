@@ -56,7 +56,7 @@ public class AccountAggregate {
     @CommandHandler
     public void handle(DebitAccountCommand command){
         log.info("############# DebitAccountCommand received #############");
-        if(status.equals(AccountStatus.ACTIVATED)) throw new RuntimeException("The account "+ command.getId()+"is not activated");
+        if(!status.equals(AccountStatus.ACTIVATED)) throw new RuntimeException("The account " + command.getId() + " is not activated");
         if(balance < command.getAmount()) throw new RuntimeException("The balance is not sufficient exception");
 
         if (command.getAmount() <= 0) throw new IllegalArgumentException("Amount must be positive");
